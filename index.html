@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Home Maintenance Services — Gate City, VA</title>
+  <meta name="description" content="Roofing repair, gutter cleaning, deck building and handyman work in Gate City, VA. 35 years of experience, fully insured. Open Mon–Sat, 10 AM–7 PM." />
+  <meta name="theme-color" content="#c2410c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c2410c'/%3E%3Cpath d='M5 11.5L12 6l7 5.5V18a.8.8 0 01-.8.8H14.5v-4.3h-5v4.3H5.8A.8.8 0 015 18v-6.5z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              500: '#ea580c',
+              600: '#c2410c',
+              700: '#9a3412',
+              800: '#7c2d12',
+            },
+            slatex: {
+              850: '#172033',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and mobile tap polish */
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .screen-enter {
+      animation: screenIn 180ms ease-out;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .screen-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-slate-900 min-h-screen flex flex-col items-center">
+  <!-- Main Mobile-First App Shell -->
+  <div id="app" class="w-full max-w-md min-h-screen bg-stone-50 shadow-xl flex flex-col relative border-x border-stone-200/80">
+    <!-- Persistent Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 px-4 py-3 flex items-center justify-between gap-2">
+      <button type="button" data-nav="home" class="flex items-center gap-2.5 min-w-0 text-left" aria-label="Go to Home">
+        <!-- Inline SVG Logo Mark -->
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">
+            Home Maintenance Services
+          </h1>
+          <p class="text-xs text-stone-500 truncate">35 Yrs Exp • Insured • Gate City, VA</p>
+        </div>
+      </button>
+
+      <!-- Dynamic Open/Closed Pill Badge & Quick Replies Trigger -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div id="header-status-badge"></div>
+        <button
+          type="button"
+          id="open-replies-drawer-btn"
+          class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 transition"
+          aria-label="Open Quick Replies"
+        >
+          Replies
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Screen Container -->
+    <main id="screen-container" class="flex-1 px-4 pt-4 pb-28 space-y-5" tabindex="-1">
+      <!-- Screens are dynamically rendered into this container -->
+    </main>
+
+    <!-- Quick Replies Helper Drawer (Accessible from anywhere in the app) -->
+    <div id="replies-drawer-backdrop" class="fixed inset-0 bg-slate-950/50 z-40 hidden"></div>
+    <aside
+      id="replies-drawer"
+      aria-label="Quick Replies Helper"
+      aria-hidden="true"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-stone-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col border-l border-stone-200"
+    >
+      <div class="bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Quick Replies Helper</h2>
+          <p class="text-xs text-stone-500">Fill in details & copy friendly Gate City replies</p>
+        </div>
+        <button
+          type="button"
+          id="close-replies-drawer-btn"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-slate-800 transition"
+        >
+          Close
+        </button>
+      </div>
+
+      <div id="replies-drawer-body" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Rendered dynamically by renderQuickRepliesDrawer() -->
+      </div>
+    </aside>
+
+    <!-- Toast / Feedback Banner (Non-blocking alternative to alert()) -->
+    <div id="toast-banner" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[92%] max-w-sm z-50 hidden pointer-events-none" role="status" aria-live="polite">
+      <div class="flex items-center gap-2.5 rounded-2xl bg-slatex-900 text-white px-4 py-3 shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-brand-500 shrink-0" aria-hidden="true"></span>
+        <p id="toast-message" class="text-sm font-semibold"></p>
+      </div>
+    </div>
+
+    <!-- Persistent Bottom Navigation -->
+    <nav
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-2 pt-1.5"
+      style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);"
+      aria-label="Main"
+    >
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-nav="home" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold transition" aria-label="Home">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+          <span>Home</span>
+        </button>
+        <button type="button" data-nav="services" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold transition" aria-label="Services">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+          </svg>
+          <span>Services</span>
+        </button>
+        <button type="button" data-nav="book" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold transition" aria-label="Book a Visit">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          <span>Book</span>
+        </button>
+        <button type="button" data-nav="work" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold transition" aria-label="Past Work">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span>Work</span>
+        </button>
+        <button type="button" data-nav="contact" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold transition" aria-label="Contact">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>Contact</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!--
+    Netlify Forms registration.
+    The visible forms are rendered by JavaScript, so Netlify can't see them at deploy time.
+    These hidden copies register each form and every field name it submits.
+    Field names MUST match what submitNetlifyForm() sends.
+  -->
+  <form name="booking-request" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+    <input type="text" name="customerName" />
+    <input type="text" name="customerContact" />
+    <input type="text" name="service" />
+    <input type="text" name="homeHeightAccess" />
+    <input type="text" name="preferredDay" />
+    <input type="text" name="timeWindow" />
+    <input type="text" name="areaNotes" />
+    <input type="text" name="roofIssueType" />
+    <input type="text" name="roofWhenStarted" />
+    <input type="text" name="roofMaterialAge" />
+    <input type="text" name="roofUrgency" />
+    <input type="text" name="gutterTrouble" />
+    <input type="text" name="gutterDownspoutFlow" />
+    <input type="text" name="gutterTreeCoverage" />
+    <input type="text" name="gutterGuards" />
+    <textarea name="description"></textarea>
+    <input type="file" name="photo" />
+    <input type="text" name="requestRef" />
+    <input type="hidden" name="subject" />
+    <input name="bot-field" />
+  </form>
+  <form name="contact-message" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="text" name="contact" />
+    <textarea name="message"></textarea>
+    <input type="hidden" name="subject" />
+    <input name="bot-field" />
+  </form>
+
+  <script>
+    /**
+     * Business details.
+     * phone: add a number like '(276) 555-0123' to show Call / Text buttons on the Contact screen.
+     * Left blank on purpose until the owner confirms the number to publish.
+     */
+    const BUSINESS = {
+      name: 'Home Maintenance Services',
+      area: 'Gate City, VA',
+      phone: '',
+      serviceArea: ['Gate City', 'Weber City', 'Scott County', 'Nearby Southwest Virginia']
+    };
+
+    const WEEK_HOURS = [
+      { idx: 1, day: 'Monday', hours: '10:00 AM – 7:00 PM' },
+      { idx: 2, day: 'Tuesday', hours: '10:00 AM – 7:00 PM' },
+      { idx: 3, day: 'Wednesday', hours: '10:00 AM – 7:00 PM' },
+      { idx: 4, day: 'Thursday', hours: '10:00 AM – 7:00 PM' },
+      { idx: 5, day: 'Friday', hours: '10:00 AM – 7:00 PM' },
+      { idx: 6, day: 'Saturday', hours: '10:00 AM – 7:00 PM' },
+      { idx: 0, day: 'Sunday', hours: 'Closed' }
+    ];
+
+    const DEFAULT_REPLY_VARS = {
+      customerName: '',
+      area: 'Gate City, VA',
+      day: 'Next Available Day',
+      timeWindow: '10:00 AM – 1:00 PM',
+      priceRange: '$150–$350',
+      heightNote: 'one-story'
+    };
+
+    const DEFAULT_BOOKING_DRAFT = {
+      service: 'Roofing Repair',
+      homeHeightAccess: '1-Story • Easy Ladder Access',
+      preferredDay: 'Next Available Weekday',
+      timeWindow: '10:00 AM – 1:00 PM',
+      areaNotes: '',
+      customerName: '',
+      customerContact: '',
+      description: '',
+      photoDataUrl: '',
+      photoFileName: '',
+      // Conditional Roofing Repair fields
+      roofIssueType: 'Missing or Lifted Shingles',
+      roofWhenStarted: 'After Recent Rain or Wind',
+      roofMaterialAge: 'Asphalt Shingles • Under 10 Years',
+      roofUrgency: 'Not Active — Quote / Check Needed',
+      // Conditional Gutter Cleaning fields
+      gutterTrouble: 'Overflowing During Rain',
+      gutterDownspoutFlow: 'Normal or Slightly Slow',
+      gutterTreeCoverage: 'Moderate Nearby Trees',
+      gutterGuards: 'No Gutter Guards'
+    };
+
+    /**
+     * App State & Data Store
+     * Centralizes navigation, service/portfolio filters, roofing/gutter booking state,
+     * photo preview, confirmation card, and Quick Replies template variables.
+     * Note: No street addresses are stored or displayed anywhere.
+     */
+    const appState = {
+      activeScreen: 'home',
+      portfolioFilter: 'All',
+      serviceCategoryFilter: 'All',
+      repliesDrawerOpen: false,
+      activeReplyTab: 'Roofing Repair',
+      replyVars: { ...DEFAULT_REPLY_VARS },
+      bookingDraft: { ...DEFAULT_BOOKING_DRAFT },
+      bookingSubmitting: false,
+      submittedBookings: [],
+      lastConfirmation: null,
+      contactMessageOpen: false,
+      contactDraft: { name: '', contact: '', message: '' },
+      contactSubmitting: false,
+      directMessageSent: false
+    };
+
+    // The compressed photo file that gets uploaded (kept outside appState since it's binary).
+    let bookingPhotoBlob = null;
+
+    const SCREENS = ['home', 'services', 'book', 'work', 'contact'];
+
+    // Core Service Categories & Offerings (Roofing Repair & Gutter Cleaning First)
+    const SERVICES_DATA = [
+      {
+        id: 'roofing-repair',
+        category: 'Roofing Repair',
+        bookingService: 'Roofing Repair',
+        badge: 'Main Service',
+        title: 'Roofing Repair & Leak Checks',
+        estimateType: 'Inspection & clear repair quote',
+        summary: 'Repairing missing or lifted shingles, wind/storm spots, flashing wear, and tracking down roof leaks.',
+        prepTip: 'Note if water is actively coming inside, what roof material you have, and whether access is 1 or 2 stories.'
+      },
+      {
+        id: 'gutter-cleaning',
+        category: 'Gutter Cleaning',
+        bookingService: 'Gutter Cleaning',
+        badge: 'Main Service',
+        title: 'Gutter Cleaning & Downspout Check',
+        estimateType: 'Straightforward cleaning quote',
+        summary: 'Clearing leaves, pine needles, and debris from gutters and checking downspout flow so water drains away cleanly.',
+        prepTip: 'Let us know home height, heavy tree overhang, and if gutter guards are already installed.'
+      },
+      {
+        id: 'combined-roof-gutter',
+        category: 'Roofing Repair',
+        bookingService: 'Combined Roof & Gutter Visit',
+        badge: 'Main Service',
+        title: 'Combined Roof & Gutter Visit',
+        estimateType: 'Combined inspection & quote',
+        summary: 'Addressing roof wear or minor leak spots alongside full gutter clearing in one coordinated visit.',
+        prepTip: 'Share any roofline or overflow spots you noticed so we can plan time for both tasks.'
+      },
+      {
+        id: 'deck-building',
+        category: 'Deck Building',
+        bookingService: 'Deck Building',
+        badge: 'Secondary Service',
+        title: 'Deck Building & Step/Railing Repairs',
+        estimateType: 'On-site measurement & quote',
+        summary: 'Building new backyard decks, replacing worn deck boards, and fixing steps or railings.',
+        prepTip: 'Share approximate dimensions and yard access notes for your estimate.'
+      },
+      {
+        id: 'general-handyman',
+        category: 'General Handyman',
+        bookingService: 'General Handyman',
+        badge: 'Secondary Service',
+        title: 'General Handyman & Home Upkeep',
+        estimateType: 'Quote or hourly estimate',
+        summary: 'Everyday repairs including doors, trim, caulking, hardware, and general home maintenance.',
+        prepTip: 'List the repair items you want tackled and clear a small space around each spot.'
+      }
+    ];
+
+    // Filterable Past Work / Portfolio Items (Roofing & Gutters First)
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'proj-roof-1',
+        category: 'Roofing Repair',
+        title: 'Shingle & Flashing Leak Repair',
+        area: 'Gate City, VA Area',
+        summary: 'Replaced damaged shingles and resealed flashing around a trouble spot to stop recurring rain seepage.',
+        highlight: 'Roofing Repair',
+        imageUrl: 'https://placehold.co/600x360/fff7ed/9a3412?text=Roofing+Repair+%7C+Gate+City+VA',
+        fallbackUrl: 'https://placehold.co/600x360/e7e5e4/44403c?text=Roofing+Repair'
+      },
+      {
+        id: 'proj-gutter-1',
+        category: 'Gutter Cleaning',
+        title: 'Full Gutter Clear-Out & Downspout Flow',
+        area: 'Gate City, VA Area',
+        summary: 'Removed heavy leaf buildup and cleared clogged downspouts so rainwater drains cleanly away from the home.',
+        highlight: 'Gutter Cleaning',
+        imageUrl: 'https://placehold.co/600x360/ffedd5/7c2d12?text=Gutter+Cleaning+%7C+Downspout+Check',
+        fallbackUrl: 'https://placehold.co/600x360/e7e5e4/44403c?text=Gutter+Cleaning'
+      },
+      {
+        id: 'proj-deck-1',
+        category: 'Deck Building',
+        title: 'Backyard Deck & Stair Build',
+        area: 'Gate City, VA Area',
+        summary: 'Built a sturdy backyard deck with wide entry steps and solid railings for everyday outdoor use.',
+        highlight: 'Deck Building',
+        imageUrl: 'https://placehold.co/600x360/e2e8f0/1e293b?text=Deck+Building+%7C+Steps+%26+Rails',
+        fallbackUrl: 'https://placehold.co/600x360/e7e5e4/44403c?text=Deck+Building'
+      },
+      {
+        id: 'proj-handyman-1',
+        category: 'General Handyman',
+        title: 'Door, Trim & Exterior Maintenance',
+        area: 'Gate City, VA Area',
+        summary: 'Adjusted sticking doors, repaired trim, and completed general home maintenance around the property.',
+        highlight: 'General Handyman',
+        imageUrl: 'https://placehold.co/600x360/dcfce7/14532d?text=General+Handyman+%7C+Home+Upkeep',
+        fallbackUrl: 'https://placehold.co/600x360/e7e5e4/44403c?text=General+Handyman'
+      }
+    ];
+
+    const CATEGORY_FILTERS = ['All', 'Roofing Repair', 'Gutter Cleaning', 'Deck Building', 'General Handyman'];
+
+    // Booking form option lists
+    const BOOKING_OPTIONS = {
+      service: ['Roofing Repair', 'Gutter Cleaning', 'Combined Roof & Gutter Visit', 'Deck Building', 'General Handyman'],
+      homeHeightAccess: ['1-Story • Easy Ladder Access', '1-Story • Steep or Tricky Access', '2-Story Home', 'Split-Level / Hillside Lot', 'Not Sure'],
+      preferredDay: ['Next Available Weekday', 'This Week', 'Next Week', 'Saturday Preferred', 'Flexible — Any Day Mon–Sat'],
+      timeWindow: ['10:00 AM – 1:00 PM', '1:00 PM – 4:00 PM', '4:00 PM – 7:00 PM', 'Flexible — Any Time'],
+      roofIssueType: ['Missing or Lifted Shingles', 'Leak or Water Spot Inside', 'Flashing Around Chimney or Vent', 'Storm or Wind Damage', 'Sagging or Soft Spot', 'General Roof Check'],
+      roofWhenStarted: ['After Recent Rain or Wind', 'Within the Last Few Weeks', 'Ongoing for Months', 'Not Sure'],
+      roofMaterialAge: ['Asphalt Shingles • Under 10 Years', 'Asphalt Shingles • 10–20 Years', 'Asphalt Shingles • 20+ Years', 'Metal Roof', 'Not Sure'],
+      roofUrgency: ['Not Active — Quote / Check Needed', 'Leaks Only During Heavy Rain', 'Actively Leaking Now — Urgent'],
+      gutterTrouble: ['Overflowing During Rain', 'Visible Leaves or Debris', 'Sagging or Pulling Away', 'Water Pooling Near Foundation', 'Routine Seasonal Cleaning'],
+      gutterDownspoutFlow: ['Normal or Slightly Slow', 'Clogged / Little to No Flow', 'Not Sure'],
+      gutterTreeCoverage: ['Few or No Trees', 'Moderate Nearby Trees', 'Heavy Overhang / Pine Trees'],
+      gutterGuards: ['No Gutter Guards', 'Has Gutter Guards', 'Not Sure']
+    };
+
+    const SERVICE_ICON = {
+      'Roofing Repair': 'roof',
+      'Gutter Cleaning': 'gutter',
+      'Combined Roof & Gutter Visit': 'combo',
+      'Deck Building': 'deck',
+      'General Handyman': 'wrench'
+    };
+
+    /* ---------- Icons ---------- */
+    const ICONS = {
+      roof: 'M2.5 12.5L12 4.5l9.5 8M5.5 10.5V20h13v-9.5M10 20v-5h4v5',
+      gutter: 'M3 6h18v2.5A2.5 2.5 0 0118.5 11h-13A2.5 2.5 0 013 8.5V6zM17 11v5.5a1.5 1.5 0 001.5 1.5H20M8 14v1.5M12 14.5v2M8 19v1',
+      combo: 'M2.5 11L12 3.5l9.5 7.5M5 9v3h14V9M15.5 12v4a1.5 1.5 0 001.5 1.5h2M8 15v1.5M11 16v2',
+      deck: 'M3 9.5h18M3 13.5h18M5 9.5V20M19 9.5V20M12 13.5V20M4 9.5l3-5h10l3 5',
+      wrench: 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085',
+      shield: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
+      clock: 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
+      check: 'M4.5 12.75l6 6 9-13.5',
+      camera: 'M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316zM16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z',
+      chat: 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z',
+      pin: 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z',
+      arrow: 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3',
+      copy: 'M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z',
+      chevron: 'M19.5 8.25l-7.5 7.5-7.5-7.5',
+      alert: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z',
+      x: 'M6 18L18 6M6 6l12 12',
+      phone: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
+      calendar: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+      tag: 'M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3zM6 6h.008v.008H6V6z'
+    };
+
+    function icon(name, cls = 'w-5 h-5', stroke = 2) {
+      return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="${stroke}" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${ICONS[name] || ''}" /></svg>`;
+    }
+
+    /* ---------- Shared class strings ---------- */
+    const CARD = 'bg-white border border-stone-200 rounded-3xl shadow-sm';
+    const LABEL = 'block text-xs font-bold text-slate-700 mb-1.5';
+    const INPUT = 'w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition';
+    const BTN_PRIMARY = 'inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold px-4 py-3 text-sm shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed';
+    const BTN_SECONDARY = 'inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-stone-100 border border-stone-300 text-slate-800 font-bold px-4 py-3 text-sm transition';
+    const SECTION_TITLE = 'text-xs font-extrabold uppercase tracking-wider text-stone-500';
+
+    function chip(label, isActive, attr) {
+      const cls = isActive
+        ? 'bg-slatex-900 text-white border-slatex-900'
+        : 'bg-white text-slate-700 border-stone-300 hover:border-stone-400';
+      return `<button type="button" ${attr}="${escapeHtml(label)}" aria-pressed="${isActive}" class="shrink-0 px-3.5 py-2 rounded-full border text-xs font-bold transition ${cls}">${escapeHtml(label)}</button>`;
+    }
+
+    /**
+     * Builds personalized reply templates using current Quick Replies helper inputs.
+     */
+    function getReplyTemplates() {
+      const v = appState.replyVars;
+      const name = (v.customerName || '').trim() || 'there';
+      const area = (v.area || '').trim() || 'Gate City, VA';
+      const day = (v.day || '').trim() || 'our next available day';
+      const windowTime = (v.timeWindow || '').trim() || '10:00 AM – 1:00 PM';
+      const price = (v.priceRange || '').trim() || '$150–$350';
+      const heightNote = (v.heightNote || '').trim() || 'one-story';
+
+      return [
+        {
+          id: 'roof-quote',
+          category: 'Roofing Repair',
+          title: 'Roofing Repair — Info & Quote Check',
+          body: `Hi ${name}, thanks for reaching out to Home Maintenance Services in ${area}. I’ve got 35 years of experience and am insured—I’d be glad to check your roof. Is water coming in right now or did you spot missing/lifted shingles or flashing wear? A quick photo and whether it’s ${heightNote} helps me give you a clear quote (often around ${price} depending on what’s needed). We’re open Mon–Sat, 10 AM–7 PM.`
+        },
+        {
+          id: 'gutter-quote',
+          category: 'Gutter Cleaning',
+          title: 'Gutter Cleaning — Estimate Reply',
+          body: `Hi ${name}, thanks for contacting Home Maintenance Services in ${area}. I’m insured with 35 years of experience and can clear your gutters and check downspout flow. For a ${heightNote} home around ${area}, gutter cleaning typically runs around ${price} depending on debris buildup, height, and any gutter guards. Would ${day} during ${windowTime} work for you?`
+        },
+        {
+          id: 'combined-visit',
+          category: 'Combined Roofing & Gutter',
+          title: 'Combined Roof & Gutter Request',
+          body: `Hi ${name}, thanks for reaching out to Home Maintenance Services in ${area}. I’m insured with 35 years of experience and regularly handle both roofing repairs and gutter cleaning. I can check your roof spot and clear the gutters in one visit so water drains properly. Estimates for this kind of work often land around ${price} once checked on-site—does ${day} between ${windowTime} work for you?`
+        },
+        {
+          id: 'visit-confirmation',
+          category: 'Visit Confirmations',
+          title: 'Visit Confirmation Reply',
+          body: `Hi ${name}, we’re confirmed for ${day} during ${windowTime} in ${area} with Home Maintenance Services (35 years experience, insured). I’ll give you a quick heads-up before heading over—just let me know if there are any gates, pets, or access notes to keep in mind.`
+        }
+      ];
+    }
+
+    /**
+     * Business Hours Evaluator
+     * Open Monday - Saturday: 10:00 AM - 7:00 PM (10.0 to 19.0 decimal hours)
+     * Closed on Sunday (day === 0).
+     */
+    function getBusinessStatus(nowDate = new Date()) {
+      const day = nowDate.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const hoursDecimal = nowDate.getHours() + nowDate.getMinutes() / 60;
+
+      const isSunday = day === 0;
+      const isWithinHours = !isSunday && hoursDecimal >= 10 && hoursDecimal < 19;
+
+      if (isWithinHours) {
+        return {
+          isOpen: true,
+          label: 'Open Now',
+          detail: 'Open until 7:00 PM today',
+          badgeClasses: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          dotClasses: 'bg-emerald-500'
+        };
+      }
+
+      if (isSunday) {
+        return {
+          isOpen: false,
+          label: 'Closed Today',
+          detail: 'Closed Sunday • Reopens Mon at 10:00 AM',
+          badgeClasses: 'bg-stone-200 text-stone-700 border-stone-300',
+          dotClasses: 'bg-stone-500'
+        };
+      }
+
+      if (hoursDecimal < 10) {
+        return {
+          isOpen: false,
+          label: 'Closed Now',
+          detail: 'Opens today at 10:00 AM',
+          badgeClasses: 'bg-amber-100 text-amber-800 border-amber-200',
+          dotClasses: 'bg-amber-500'
+        };
+      }
+
+      const nextOpenText = day === 6 ? 'Reopens Mon at 10:00 AM' : 'Reopens tomorrow at 10:00 AM';
+      return {
+        isOpen: false,
+        label: 'Closed Now',
+        detail: `Hours ended at 7:00 PM • ${nextOpenText}`,
+        badgeClasses: 'bg-stone-200 text-stone-700 border-stone-300',
+        dotClasses: 'bg-stone-500'
+      };
+    }
+
+    function renderHeaderStatusBadge() {
+      const el = document.getElementById('header-status-badge');
+      if (!el) return;
+      const s = getBusinessStatus();
+      el.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap ${s.badgeClasses}" title="${escapeHtml(s.detail)}">
+          <span class="relative flex w-2 h-2">
+            ${s.isOpen ? `<span class="absolute inline-flex h-full w-full rounded-full ${s.dotClasses} opacity-60 animate-ping"></span>` : ''}
+            <span class="relative inline-flex w-2 h-2 rounded-full ${s.dotClasses}"></span>
+          </span>
+          ${escapeHtml(s.label)}
+        </span>`;
+    }
+
+    /**
+     * Displays a brief toast notification without using alert().
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Copies text to clipboard. Uses the Clipboard API when available,
+     * with an execCommand fallback for iframes and older browsers.
+     */
+    async function copyTextSafely(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Reply template copied!');
+          return;
+        } catch (err) {
+          // fall through to the legacy approach
+        }
+      }
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        if (ok) {
+          showToast('Reply template copied!');
+        } else {
+          showToast('Select text to copy reply');
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('Could not auto-copy in this view');
+      }
+    }
+
+    /**
+     * Escapes plain text before inserting into HTML strings.
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =========================================================
+       Quick Replies Drawer
+       ========================================================= */
+
+    /**
+     * Opens or closes the Quick Replies Helper drawer.
+     */
+    function setRepliesDrawerOpen(isOpen) {
+      appState.repliesDrawerOpen = Boolean(isOpen);
+      const drawer = document.getElementById('replies-drawer');
+      const backdrop = document.getElementById('replies-drawer-backdrop');
+      if (!drawer || !backdrop) return;
+
+      if (appState.repliesDrawerOpen) {
+        renderQuickRepliesDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (!appState.repliesDrawerOpen) {
+            backdrop.classList.add('hidden');
+          }
+        }, 200);
+      }
+    }
+
+    /**
+     * Renders the Quick Replies Helper drawer content.
+     * Inputs update only the template list so the focused field never loses focus.
+     */
+    function renderQuickRepliesDrawer() {
+      const container = document.getElementById('replies-drawer-body');
+      if (!container) return;
+
+      const v = appState.replyVars;
+      const inputCls = 'w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-base sm:text-sm text-slate-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500';
+      const varField = (key, label, placeholder) => `
+        <div>
+          <label for="reply-var-${key}" class="block text-[11px] font-bold text-slate-700 mb-1">${label}</label>
+          <input id="reply-var-${key}" data-reply-var="${key}" type="text" value="${escapeHtml(v[key])}" placeholder="${escapeHtml(placeholder)}" class="${inputCls}" />
+        </div>`;
+      const heightOptions = ['one-story', 'two-story', 'split-level'];
+
+      container.innerHTML = `
+        <section class="bg-white border border-stone-200 rounded-3xl p-3.5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Customer & Quote Details</h3>
+            <button type="button" id="reset-reply-vars-btn" class="text-xs font-semibold text-brand-600 hover:text-brand-700">
+              Reset Fields
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${varField('customerName', 'Customer Name', 'e.g., Sarah')}
+            ${varField('area', 'Area / Town', 'e.g., Gate City, VA')}
+            ${varField('day', 'Visit Day', 'e.g., Thursday')}
+            ${varField('timeWindow', 'Time Window', 'e.g., 1:00 – 4:00 PM')}
+            ${varField('priceRange', 'Price Range', 'e.g., $150–$350')}
+            <div>
+              <label for="reply-var-heightNote" class="block text-[11px] font-bold text-slate-700 mb-1">Home Height</label>
+              <select id="reply-var-heightNote" data-reply-var="heightNote" class="${inputCls} appearance-none">
+                ${heightOptions.map((o) => `<option value="${o}" ${o === v.heightNote ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div id="reply-tabs" class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4"></div>
+        <div id="reply-templates-list" class="space-y-3"></div>
+
+        <p class="text-[11px] text-stone-500 text-center px-4 pb-2">
+          Replies never include street addresses. Confirm exact locations privately by phone or text.
+        </p>`;
+
+      renderReplyTabs();
+      renderReplyTemplatesList();
+    }
+
+    function renderReplyTabs() {
+      const tabsEl = document.getElementById('reply-tabs');
+      if (!tabsEl) return;
+      const tabs = ['All', 'Roofing Repair', 'Gutter Cleaning', 'Combined Roofing & Gutter', 'Visit Confirmations'];
+      tabsEl.innerHTML = tabs.map((t) => chip(t, t === appState.activeReplyTab, 'data-reply-tab')).join('');
+    }
+
+    function renderReplyTemplatesList() {
+      const listEl = document.getElementById('reply-templates-list');
+      if (!listEl) return;
+      const templates = getReplyTemplates();
+      const filteredTemplates = appState.activeReplyTab === 'All'
+        ? templates
+        : templates.filter((t) => t.category === appState.activeReplyTab);
+
+      listEl.innerHTML = filteredTemplates.map((t) => `
+        <article class="bg-white border border-stone-200 rounded-3xl p-4 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">${escapeHtml(t.category)}</p>
+              <h4 class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(t.title)}</h4>
+            </div>
+            <button type="button" data-copy-reply="${t.id}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+              ${icon('copy', 'w-3.5 h-3.5')} Copy
+            </button>
+          </div>
+          <p class="mt-3 text-[13px] leading-relaxed text-slate-700 bg-stone-50 border border-stone-200 rounded-2xl p-3 select-text">${escapeHtml(t.body)}</p>
+        </article>`).join('');
+    }
+
+    /* =========================================================
+       Screens
+       ========================================================= */
+
+    function statusCard() {
+      const s = getBusinessStatus();
+      const today = new Date().getDay();
+      const todayRow = WEEK_HOURS.find((h) => h.idx === today);
+      return `
+        <section class="${CARD} p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl ${s.isOpen ? 'bg-emerald-50 text-emerald-700' : 'bg-stone-100 text-stone-600'} flex items-center justify-center shrink-0">
+            ${icon('clock', 'w-5 h-5')}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${s.dotClasses}"></span>${escapeHtml(s.label)}
+            </p>
+            <p class="text-xs text-stone-500 mt-0.5">${escapeHtml(s.detail)}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">${escapeHtml(todayRow.day)}</p>
+            <p class="text-xs font-bold text-slate-700">${todayRow.hours === 'Closed' ? 'Closed' : '10 AM – 7 PM'}</p>
+          </div>
+        </section>`;
+    }
+
+    function renderHome() {
+      const mainTiles = [
+        { service: 'Roofing Repair', title: 'Roofing Repair', text: 'Shingles, flashing & leak checks', iconName: 'roof' },
+        { service: 'Gutter Cleaning', title: 'Gutter Cleaning', text: 'Debris clear-out & downspouts', iconName: 'gutter' }
+      ];
+      const steps = [
+        { title: 'Send the details', text: 'Pick a service, add a photo, and choose a day & time window.' },
+        { title: 'Get a clear quote', text: 'We review it and reply with a straightforward estimate.' },
+        { title: 'We do the work', text: 'Insured, careful work by a pro with 35 years on the job.' }
+      ];
+
+      return `
+        <section class="relative overflow-hidden rounded-3xl bg-slatex-900 text-white p-5 shadow-lg">
+          <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-brand-500/30 blur-3xl" aria-hidden="true"></div>
+          <svg class="absolute right-0 bottom-0 w-44 text-white/[0.06]" viewBox="0 0 200 120" fill="currentColor" aria-hidden="true">
+            <path d="M10 120V70L100 10l90 60v50H130V85H70v35z" />
+          </svg>
+          <div class="relative">
+            <p class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-100 bg-white/10 border border-white/10 rounded-full px-2.5 py-1">
+              ${icon('pin', 'w-3.5 h-3.5')} Gate City, VA & Nearby
+            </p>
+            <h2 class="mt-3 text-[26px] font-extrabold leading-[1.15] tracking-tight">
+              Roof repairs & gutter cleaning, <span class="text-brand-300">done right.</span>
+            </h2>
+            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
+              35 years of hands-on experience. Fully insured. A clear quote before any work starts.
+            </p>
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              <button type="button" data-nav="book" class="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold px-3 py-3 text-sm shadow transition">
+                ${icon('calendar', 'w-4 h-4')} Request a Visit
+              </button>
+              <button type="button" data-nav="services" class="inline-flex items-center justify-center rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold px-3 py-3 text-sm transition">
+                View Services
+              </button>
+            </div>
+            <dl class="mt-5 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-4 text-center">
+              <div><dt class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Experience</dt><dd class="text-base font-extrabold mt-0.5">35 Yrs</dd></div>
+              <div><dt class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Coverage</dt><dd class="text-base font-extrabold mt-0.5">Insured</dd></div>
+              <div><dt class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Open</dt><dd class="text-base font-extrabold mt-0.5">Mon–Sat</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        ${statusCard()}
+
+        <section class="space-y-2.5">
+          <div class="flex items-end justify-between">
+            <h2 class="${SECTION_TITLE}">Main Services</h2>
+            <button type="button" data-nav="services" class="text-xs font-bold text-brand-600 hover:text-brand-700">See all</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${mainTiles.map((t) => `
+              <button type="button" data-book-service="${escapeHtml(t.service)}" class="group text-left ${CARD} p-4 hover:border-brand-300 hover:shadow-md transition">
+                <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center">
+                  ${icon(t.iconName, 'w-6 h-6', 1.8)}
+                </div>
+                <p class="mt-3 text-sm font-extrabold text-slate-900">${t.title}</p>
+                <p class="text-xs text-stone-500 mt-0.5 leading-snug">${t.text}</p>
+                <p class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:gap-1.5 transition-all">Book ${icon('arrow', 'w-3.5 h-3.5')}</p>
+              </button>`).join('')}
+          </div>
+          <button type="button" data-book-service="Combined Roof &amp; Gutter Visit" class="w-full text-left ${CARD} p-4 flex items-center gap-3 hover:border-brand-300 transition">
+            <div class="w-11 h-11 rounded-2xl bg-slatex-900 text-white flex items-center justify-center shrink-0">${icon('combo', 'w-6 h-6', 1.8)}</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-extrabold text-slate-900">Combined Roof & Gutter Visit</p>
+              <p class="text-xs text-stone-500">Both jobs handled in one coordinated trip</p>
+            </div>
+            <span class="text-stone-400">${icon('arrow', 'w-4 h-4')}</span>
+          </button>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="${SECTION_TITLE}">Also Available</h2>
+          <div class="${CARD} divide-y divide-stone-100">
+            ${[
+              { cat: 'Deck Building', text: 'New decks, boards, steps & railings', iconName: 'deck' },
+              { cat: 'General Handyman', text: 'Doors, trim, caulking & upkeep', iconName: 'wrench' }
+            ].map((s) => `
+              <button type="button" data-goto-category="${escapeHtml(s.cat)}" class="w-full flex items-center gap-3 p-4 text-left hover:bg-stone-50 first:rounded-t-3xl last:rounded-b-3xl transition">
+                <div class="w-10 h-10 rounded-xl bg-stone-100 text-slate-700 flex items-center justify-center shrink-0">${icon(s.iconName, 'w-5 h-5', 1.8)}</div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-bold text-slate-900">${s.cat}</p>
+                  <p class="text-xs text-stone-500">${s.text}</p>
+                </div>
+                <span class="text-stone-400">${icon('arrow', 'w-4 h-4')}</span>
+              </button>`).join('')}
+          </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <div class="flex items-end justify-between">
+            <h2 class="${SECTION_TITLE}">Recent Work</h2>
+            <button type="button" data-nav="work" class="text-xs font-bold text-brand-600 hover:text-brand-700">View all</button>
+          </div>
+          <div class="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 snap-x snap-mandatory">
+            ${PORTFOLIO_ITEMS.map((p) => `
+              <button type="button" data-goto-portfolio="${escapeHtml(p.category)}" class="snap-start shrink-0 w-60 text-left ${CARD} overflow-hidden">
+                <img src="${p.imageUrl}" alt="${escapeHtml(p.title)}" loading="lazy" width="600" height="360" class="w-full h-32 object-cover bg-stone-100" onerror="this.onerror=null;this.src='${p.fallbackUrl}'" />
+                <div class="p-3">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">${escapeHtml(p.highlight)}</p>
+                  <p class="text-sm font-bold text-slate-900 leading-snug mt-0.5">${escapeHtml(p.title)}</p>
+                </div>
+              </button>`).join('')}
+          </div>
+        </section>
+
+        <section class="${CARD} p-4 space-y-3.5">
+          <h2 class="${SECTION_TITLE}">How It Works</h2>
+          <ol class="space-y-3">
+            ${steps.map((s, i) => `
+              <li class="flex gap-3">
+                <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">${s.title}</p>
+                  <p class="text-xs text-stone-500 leading-relaxed">${s.text}</p>
+                </div>
+              </li>`).join('')}
+          </ol>
+          <button type="button" data-nav="book" class="${BTN_PRIMARY} w-full">Start a Request ${icon('arrow', 'w-4 h-4')}</button>
+        </section>
+
+        <section class="grid grid-cols-3 gap-2 text-center">
+          ${[
+            { iconName: 'shield', label: 'Fully Insured' },
+            { iconName: 'tag', label: 'Clear Quotes' },
+            { iconName: 'pin', label: 'Local to Gate City' }
+          ].map((b) => `
+            <div class="rounded-2xl bg-white border border-stone-200 py-3 px-2">
+              <div class="mx-auto w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">${icon(b.iconName, 'w-4 h-4')}</div>
+              <p class="mt-1.5 text-[11px] font-bold text-slate-700 leading-tight">${b.label}</p>
+            </div>`).join('')}
+        </section>`;
+    }
+
+    function renderServices() {
+      const f = appState.serviceCategoryFilter;
+      const items = f === 'All' ? SERVICES_DATA : SERVICES_DATA.filter((s) => s.category === f);
+
+      return `
+        <section>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Services</h2>
+          <p class="text-sm text-stone-500 mt-1">Roofing repair and gutter cleaning come first — decks and handyman work too.</p>
+        </section>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
+          ${CATEGORY_FILTERS.map((c) => chip(c, c === f, 'data-service-filter')).join('')}
+        </div>
+
+        <div class="space-y-3">
+          ${items.map((s) => {
+            const isMain = s.badge === 'Main Service';
+            return `
+            <article class="${CARD} p-4">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl ${isMain ? 'bg-brand-50 text-brand-600 border border-brand-100' : 'bg-stone-100 text-slate-700'} flex items-center justify-center shrink-0">
+                  ${icon(SERVICE_ICON[s.bookingService], 'w-6 h-6', 1.8)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${isMain ? 'bg-brand-600 text-white' : 'bg-stone-200 text-stone-700'}">${escapeHtml(s.badge)}</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(s.title)}</h3>
+                </div>
+              </div>
+              <p class="mt-3 text-sm text-slate-700 leading-relaxed">${escapeHtml(s.summary)}</p>
+              <div class="mt-3 flex items-center gap-2 text-xs font-semibold text-slate-700">
+                ${icon('tag', 'w-4 h-4 text-brand-600')} ${escapeHtml(s.estimateType)}
+              </div>
+              <div class="mt-3 rounded-2xl bg-stone-50 border border-stone-200 p-3">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">Before you book</p>
+                <p class="text-xs text-slate-700 mt-1 leading-relaxed">${escapeHtml(s.prepTip)}</p>
+              </div>
+              <button type="button" data-book-service="${escapeHtml(s.bookingService)}" class="${isMain ? BTN_PRIMARY : BTN_SECONDARY} w-full mt-3">
+                Book This Service ${icon('arrow', 'w-4 h-4')}
+              </button>
+            </article>`;
+          }).join('')}
+        </div>
+
+        <section class="rounded-3xl bg-brand-50 border border-brand-200 p-4 flex gap-3">
+          <div class="text-brand-600 shrink-0 mt-0.5">${icon('chat', 'w-5 h-5')}</div>
+          <div>
+            <p class="text-sm font-bold text-brand-800">Not sure which service you need?</p>
+            <p class="text-xs text-brand-700 mt-0.5 leading-relaxed">Send a quick message with what you're seeing and we'll point you the right way.</p>
+            <button type="button" data-action="open-message" class="mt-2 text-xs font-extrabold text-brand-700 underline underline-offset-2">Send a message</button>
+          </div>
+        </section>`;
+    }
+
+    function isRoofService(service) {
+      return service === 'Roofing Repair' || service === 'Combined Roof & Gutter Visit';
+    }
+    function isGutterService(service) {
+      return service === 'Gutter Cleaning' || service === 'Combined Roof & Gutter Visit';
+    }
+
+    function selectField(field, label, hint = '') {
+      const value = appState.bookingDraft[field];
+      const options = BOOKING_OPTIONS[field];
+      return `
+        <div>
+          <label for="bk-${field}" class="${LABEL}">${label}</label>
+          <div class="relative">
+            <select id="bk-${field}" data-booking-field="${field}" class="${INPUT} appearance-none pr-10">
+              ${options.map((o) => `<option value="${escapeHtml(o)}" ${o === value ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+            </select>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone-400">${icon('chevron', 'w-4 h-4')}</span>
+          </div>
+          ${hint ? `<p class="mt-1 text-[11px] text-stone-500">${hint}</p>` : ''}
+        </div>`;
+    }
+
+    function renderBookingConfirmation() {
+      const c = appState.lastConfirmation;
+      const rows = [
+        ['Service', c.service],
+        ['Preferred day', c.preferredDay],
+        ['Time window', c.timeWindow],
+        ['Home height', c.homeHeightAccess],
+        ['Area', c.areaNotes || 'Gate City, VA area'],
+        ['Photo', c.hasPhoto ? 'Attached' : 'None']
+      ];
+      return `
+        <section class="${CARD} overflow-hidden screen-enter">
+          <div class="bg-emerald-600 text-white p-5">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center">${icon('check', 'w-7 h-7', 2.5)}</div>
+            <h2 class="mt-3 text-xl font-extrabold">Request sent, ${escapeHtml(c.firstName)}!</h2>
+            <p class="text-sm text-emerald-50 mt-1 leading-relaxed">Thanks for reaching out. We'll reply to <span class="font-bold">${escapeHtml(c.customerContact)}</span> with a clear quote and to confirm your visit.</p>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between rounded-2xl bg-stone-50 border border-stone-200 px-3.5 py-2.5">
+              <span class="text-xs font-bold text-stone-500">Reference</span>
+              <span class="text-sm font-extrabold tracking-wider text-slate-900">${escapeHtml(c.ref)}</span>
+            </div>
+            <dl class="divide-y divide-stone-100">
+              ${rows.map(([k, v]) => `
+                <div class="flex justify-between gap-4 py-2">
+                  <dt class="text-xs font-semibold text-stone-500">${k}</dt>
+                  <dd class="text-xs font-bold text-slate-900 text-right">${escapeHtml(v)}</dd>
+                </div>`).join('')}
+            </dl>
+            ${c.urgent ? `
+              <div class="rounded-2xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 leading-relaxed">
+                <p class="font-bold">Marked as an active leak.</p>
+                <p class="mt-0.5">Urgent requests are reviewed first. Meanwhile, catch drips with a bucket and move valuables away from the wet area.</p>
+              </div>` : ''}
+            <p class="text-[11px] text-stone-500 leading-relaxed">We're open Mon–Sat, 10 AM–7 PM. Requests sent after hours are answered the next open day.</p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" data-action="new-request" class="${BTN_SECONDARY}">New Request</button>
+              <button type="button" data-nav="home" class="${BTN_PRIMARY}">Back Home</button>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderBook() {
+      if (appState.lastConfirmation) return renderBookingConfirmation();
+
+      const d = appState.bookingDraft;
+      const showRoof = isRoofService(d.service);
+      const showGutter = isGutterService(d.service);
+      const urgent = d.roofUrgency === 'Actively Leaking Now — Urgent';
+
+      const serviceButton = (svc, extra = '') => {
+        const active = d.service === svc;
+        return `
+          <button type="button" data-pick-service="${escapeHtml(svc)}" aria-pressed="${active}"
+            class="${extra} flex items-center gap-2.5 rounded-2xl border p-3 text-left transition ${active ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-500/20' : 'border-stone-300 bg-white hover:border-stone-400'}">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-brand-600 text-white' : 'bg-stone-100 text-slate-700'}">${icon(SERVICE_ICON[svc], 'w-5 h-5', 1.8)}</span>
+            <span class="text-[13px] font-bold leading-tight ${active ? 'text-brand-800' : 'text-slate-800'}">${escapeHtml(svc)}</span>
+          </button>`;
+      };
+
+      return `
+        <section>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Request a Visit</h2>
+          <p class="text-sm text-stone-500 mt-1">Takes about a minute. We'll reply with a clear quote and confirm a time.</p>
+        </section>
+
+        <form id="booking-form" class="space-y-4" novalidate>
+          <p class="hidden"><label>Don't fill this out: <input name="bot-field" id="booking-bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+          <fieldset class="${CARD} p-4 space-y-3">
+            <legend class="sr-only">Service</legend>
+            <p class="${SECTION_TITLE}">1 · What do you need?</p>
+            <div class="grid grid-cols-2 gap-2">
+              ${serviceButton('Roofing Repair')}
+              ${serviceButton('Gutter Cleaning')}
+              ${serviceButton('Combined Roof & Gutter Visit', 'col-span-2')}
+              ${serviceButton('Deck Building')}
+              ${serviceButton('General Handyman')}
+            </div>
+          </fieldset>
+
+          ${showRoof ? `
+          <fieldset class="${CARD} p-4 space-y-3 border-l-4 border-l-brand-500">
+            <legend class="sr-only">Roof details</legend>
+            <p class="${SECTION_TITLE} flex items-center gap-1.5">${icon('roof', 'w-4 h-4 text-brand-600')} Roof Details</p>
+            ${selectField('roofIssueType', 'What are you seeing?')}
+            ${selectField('roofUrgency', 'Is water coming in?')}
+            ${urgent ? `
+              <div class="flex gap-2.5 rounded-2xl bg-red-50 border border-red-200 p-3">
+                <span class="text-red-600 shrink-0">${icon('alert', 'w-5 h-5')}</span>
+                <p class="text-xs text-red-800 leading-relaxed"><span class="font-bold">Active leaks are prioritized.</span> Add a photo of the spot if you safely can, and stay off the roof.</p>
+              </div>` : ''}
+            <div class="grid grid-cols-1 gap-3">
+              ${selectField('roofWhenStarted', 'When did it start?')}
+              ${selectField('roofMaterialAge', 'Roof material & age')}
+            </div>
+          </fieldset>` : ''}
+
+          ${showGutter ? `
+          <fieldset class="${CARD} p-4 space-y-3 border-l-4 border-l-brand-500">
+            <legend class="sr-only">Gutter details</legend>
+            <p class="${SECTION_TITLE} flex items-center gap-1.5">${icon('gutter', 'w-4 h-4 text-brand-600')} Gutter Details</p>
+            ${selectField('gutterTrouble', 'Main gutter trouble')}
+            ${selectField('gutterDownspoutFlow', 'Downspout flow')}
+            ${selectField('gutterTreeCoverage', 'Tree coverage')}
+            ${selectField('gutterGuards', 'Gutter guards')}
+          </fieldset>` : ''}
+
+          <fieldset class="${CARD} p-4 space-y-3">
+            <legend class="sr-only">Home and timing</legend>
+            <p class="${SECTION_TITLE}">2 · Home & timing</p>
+            ${selectField('homeHeightAccess', 'Home height & access')}
+            <div class="grid grid-cols-2 gap-2.5">
+              ${selectField('preferredDay', 'Preferred day')}
+              ${selectField('timeWindow', 'Time window')}
+            </div>
+            <div>
+              <label for="bk-areaNotes" class="${LABEL}">Town or nearby area</label>
+              <input id="bk-areaNotes" data-booking-field="areaNotes" type="text" value="${escapeHtml(d.areaNotes)}" placeholder="e.g., Gate City, near Hwy 23" class="${INPUT}" autocomplete="address-level2" maxlength="120" />
+              <p class="mt-1 text-[11px] text-stone-500">No street address needed — we'll confirm the exact location privately.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="${CARD} p-4 space-y-3">
+            <legend class="sr-only">Details and photo</legend>
+            <p class="${SECTION_TITLE}">3 · Details & photo</p>
+            <div>
+              <label for="bk-description" class="${LABEL}">Describe the job <span class="font-normal text-stone-400">(optional)</span></label>
+              <textarea id="bk-description" data-booking-field="description" rows="4" maxlength="1500" placeholder="${showRoof ? 'e.g., A few shingles blew off the back side after last week\'s storm…' : showGutter ? 'e.g., Front gutters overflow every time it rains hard…' : 'e.g., Rebuild the back steps and replace a few soft deck boards…'}" class="${INPUT} resize-none">${escapeHtml(d.description)}</textarea>
+            </div>
+
+            ${d.photoDataUrl ? `
+              <div class="relative rounded-2xl overflow-hidden border border-stone-200 bg-stone-100">
+                <img src="${d.photoDataUrl}" alt="Selected photo preview" class="w-full max-h-64 object-cover" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 to-transparent p-3 flex items-end justify-between gap-2">
+                  <p class="text-xs font-semibold text-white truncate">${escapeHtml(d.photoFileName)}</p>
+                  <button type="button" data-action="remove-photo" class="shrink-0 inline-flex items-center gap-1 rounded-xl bg-white/90 hover:bg-white text-slate-900 text-xs font-bold px-2.5 py-1.5">
+                    ${icon('x', 'w-3.5 h-3.5')} Remove
+                  </button>
+                </div>
+              </div>` : `
+              <label for="booking-photo" class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-stone-300 hover:border-brand-400 bg-stone-50 hover:bg-brand-50/50 p-5 text-center cursor-pointer transition">
+                <span class="w-10 h-10 rounded-xl bg-white border border-stone-200 text-brand-600 flex items-center justify-center">${icon('camera', 'w-5 h-5')}</span>
+                <span class="text-sm font-bold text-slate-800">Add a photo</span>
+                <span class="text-[11px] text-stone-500">A quick picture of the problem spot helps us quote faster</span>
+              </label>`}
+            <input id="booking-photo" type="file" accept="image/*" class="sr-only" />
+          </fieldset>
+
+          <fieldset class="${CARD} p-4 space-y-3">
+            <legend class="sr-only">Your contact info</legend>
+            <p class="${SECTION_TITLE}">4 · How do we reach you?</p>
+            <div>
+              <label for="bk-customerName" class="${LABEL}">Your name <span class="text-brand-600">*</span></label>
+              <input id="bk-customerName" data-booking-field="customerName" type="text" value="${escapeHtml(d.customerName)}" placeholder="First & last name" class="${INPUT}" autocomplete="name" maxlength="80" required />
+            </div>
+            <div>
+              <label for="bk-customerContact" class="${LABEL}">Phone or email <span class="text-brand-600">*</span></label>
+              <input id="bk-customerContact" data-booking-field="customerContact" type="text" value="${escapeHtml(d.customerContact)}" placeholder="(276) 555-0100 or you@email.com" class="${INPUT}" autocomplete="on" maxlength="120" required />
+            </div>
+          </fieldset>
+
+          <button type="submit" class="${BTN_PRIMARY} w-full py-3.5 text-base" ${appState.bookingSubmitting ? 'disabled' : ''}>
+            ${appState.bookingSubmitting ? 'Sending request…' : `Send Request ${icon('arrow', 'w-4 h-4')}`}
+          </button>
+          <p class="text-[11px] text-stone-500 text-center leading-relaxed px-2">
+            No payment needed. We'll review your request and reply with a quote before any work is scheduled.
+          </p>
+        </form>`;
+    }
+
+    function renderWork() {
+      const f = appState.portfolioFilter;
+      const items = f === 'All' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter((p) => p.category === f);
+      const bookFor = { 'Roofing Repair': 'Roofing Repair', 'Gutter Cleaning': 'Gutter Cleaning', 'Deck Building': 'Deck Building', 'General Handyman': 'General Handyman' };
+
+      return `
+        <section>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Past Work</h2>
+          <p class="text-sm text-stone-500 mt-1">A look at recent jobs around the Gate City area.</p>
+        </section>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
+          ${CATEGORY_FILTERS.map((c) => chip(c, c === f, 'data-portfolio-filter')).join('')}
+        </div>
+
+        <div class="space-y-4">
+          ${items.length ? items.map((p) => `
+            <article class="${CARD} overflow-hidden">
+              <div class="relative">
+                <img src="${p.imageUrl}" alt="${escapeHtml(p.title)}" loading="lazy" width="600" height="360" class="w-full aspect-[5/3] object-cover bg-stone-100" onerror="this.onerror=null;this.src='${p.fallbackUrl}'" />
+                <span class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-brand-700 shadow-sm">${escapeHtml(p.highlight)}</span>
+              </div>
+              <div class="p-4">
+                <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(p.title)}</h3>
+                <p class="text-xs font-semibold text-stone-500 mt-0.5 flex items-center gap-1">${icon('pin', 'w-3.5 h-3.5')} ${escapeHtml(p.area)}</p>
+                <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">${escapeHtml(p.summary)}</p>
+                <button type="button" data-book-service="${escapeHtml(bookFor[p.category])}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700">
+                  Request similar work ${icon('arrow', 'w-4 h-4')}
+                </button>
+              </div>
+            </article>`).join('') : `
+            <div class="${CARD} p-6 text-center text-sm text-stone-500">No projects in this category yet.</div>`}
+        </div>`;
+    }
+
+    function renderContact() {
+      const today = new Date().getDay();
+      const phoneDigits = BUSINESS.phone.replace(/[^\d+]/g, '');
+      const cd = appState.contactDraft;
+
+      let messageBlock;
+      if (appState.directMessageSent) {
+        messageBlock = `
+          <div class="flex gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <span class="text-emerald-600 shrink-0">${icon('check', 'w-5 h-5', 2.5)}</span>
+            <div>
+              <p class="text-sm font-bold text-emerald-900">Message sent — thank you!</p>
+              <p class="text-xs text-emerald-800 mt-0.5">We'll get back to you during business hours.</p>
+              <button type="button" data-action="another-message" class="mt-2 text-xs font-extrabold text-emerald-800 underline underline-offset-2">Send another</button>
+            </div>
+          </div>`;
+      } else if (appState.contactMessageOpen) {
+        messageBlock = `
+          <form id="contact-message-form" class="space-y-3" novalidate>
+            <p class="hidden"><label>Don't fill this out: <input name="bot-field" id="contact-bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <div>
+              <label for="ct-name" class="${LABEL}">Your name <span class="text-brand-600">*</span></label>
+              <input id="ct-name" data-contact-field="name" type="text" value="${escapeHtml(cd.name)}" class="${INPUT}" autocomplete="name" maxlength="80" required />
+            </div>
+            <div>
+              <label for="ct-contact" class="${LABEL}">Phone or email <span class="text-brand-600">*</span></label>
+              <input id="ct-contact" data-contact-field="contact" type="text" value="${escapeHtml(cd.contact)}" class="${INPUT}" maxlength="120" required />
+            </div>
+            <div>
+              <label for="ct-message" class="${LABEL}">Message <span class="text-brand-600">*</span></label>
+              <textarea id="ct-message" data-contact-field="message" rows="4" maxlength="1500" placeholder="What can we help with?" class="${INPUT} resize-none" required>${escapeHtml(cd.message)}</textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="close-message" class="${BTN_SECONDARY}">Cancel</button>
+              <button type="submit" class="${BTN_PRIMARY}" ${appState.contactSubmitting ? 'disabled' : ''}>${appState.contactSubmitting ? 'Sending…' : 'Send Message'}</button>
+            </div>
+          </form>`;
+      } else {
+        messageBlock = `
+          <button type="button" data-action="open-message" class="${BTN_SECONDARY} w-full">
+            ${icon('chat', 'w-4 h-4')} Send a Quick Message
+          </button>`;
+      }
+
+      return `
+        <section>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Contact</h2>
+          <p class="text-sm text-stone-500 mt-1">Questions, quotes, or scheduling — we're glad to help.</p>
+        </section>
+
+        ${statusCard()}
+
+        <section class="${CARD} p-4 space-y-3">
+          <p class="${SECTION_TITLE}">Get in touch</p>
+          ${phoneDigits ? `
+            <div class="grid grid-cols-2 gap-2">
+              <a href="tel:${phoneDigits}" class="${BTN_PRIMARY}">${icon('phone', 'w-4 h-4')} Call</a>
+              <a href="sms:${phoneDigits}" class="${BTN_SECONDARY}">${icon('chat', 'w-4 h-4')} Text</a>
+            </div>` : ''}
+          <button type="button" data-nav="book" class="${phoneDigits ? BTN_SECONDARY : BTN_PRIMARY} w-full">
+            ${icon('calendar', 'w-4 h-4')} Request a Visit & Quote
+          </button>
+          <div id="contact-message-block">${messageBlock}</div>
+        </section>
+
+        <section class="${CARD} p-4">
+          <p class="${SECTION_TITLE} mb-2">Business Hours</p>
+          <dl class="divide-y divide-stone-100">
+            ${WEEK_HOURS.map((h) => {
+              const isToday = h.idx === today;
+              return `
+              <div class="flex items-center justify-between py-2 ${isToday ? '-mx-2 px-2 rounded-xl bg-brand-50' : ''}">
+                <dt class="text-sm ${isToday ? 'font-extrabold text-brand-800' : 'font-medium text-slate-700'}">${h.day}${isToday ? ' <span class="text-[10px] uppercase tracking-wider ml-1">Today</span>' : ''}</dt>
+                <dd class="text-sm ${h.hours === 'Closed' ? 'text-stone-400 font-semibold' : isToday ? 'font-extrabold text-brand-800' : 'font-semibold text-slate-900'}">${h.hours}</dd>
+              </div>`;
+            }).join('')}
+          </dl>
+        </section>
+
+        <section class="${CARD} p-4">
+          <p class="${SECTION_TITLE} mb-2.5">Service Area</p>
+          <div class="flex flex-wrap gap-2">
+            ${BUSINESS.serviceArea.map((a) => `<span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full bg-stone-100 text-slate-700">${icon('pin', 'w-3.5 h-3.5 text-brand-600')} ${escapeHtml(a)}</span>`).join('')}
+          </div>
+          <p class="text-xs text-stone-500 mt-3 leading-relaxed">Based in Gate City, VA. Not sure if you're in range? Send a message and ask.</p>
+        </section>
+
+        <section class="rounded-3xl bg-slatex-900 text-white p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">${icon('shield', 'w-5 h-5')}</div>
+          <div>
+            <p class="text-sm font-extrabold">Insured • 35 Years Experience</p>
+            <p class="text-xs text-stone-300">Careful, honest work on every job, big or small.</p>
+          </div>
+        </section>`;
+    }
+
+    const RENDERERS = {
+      home: renderHome,
+      services: renderServices,
+      book: renderBook,
+      work: renderWork,
+      contact: renderContact
+    };
+
+    function renderScreen({ animate = true } = {}) {
+      const container = document.getElementById('screen-container');
+      if (!container) return;
+      container.innerHTML = RENDERERS[appState.activeScreen]();
+      container.classList.remove('screen-enter');
+      if (animate) {
+        void container.offsetWidth; // restart animation
+        container.classList.add('screen-enter');
+      }
+      updateNavButtons();
+      renderHeaderStatusBadge();
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === appState.activeScreen;
+        btn.classList.toggle('text-brand-700', active);
+        btn.classList.toggle('bg-brand-50', active);
+        btn.classList.toggle('text-stone-500', !active);
+        btn.classList.toggle('hover:text-slate-800', !active);
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+    }
+
+    /**
+     * Navigation uses the URL hash (#services, #book…) so the back button and shared links work.
+     */
+    function navigate(screen) {
+      if (!SCREENS.includes(screen)) screen = 'home';
+      if (location.hash.slice(1) !== screen) {
+        location.hash = screen; // triggers hashchange → showScreen
+      } else {
+        showScreen(screen);
+      }
+    }
+
+    function showScreen(screen) {
+      appState.activeScreen = SCREENS.includes(screen) ? screen : 'home';
+      renderScreen();
+      window.scrollTo(0, 0);
+    }
+
+    /* =========================================================
+       Photo handling — downscale large phone photos before upload
+       ========================================================= */
+    const MAX_UPLOAD_BYTES = 7 * 1024 * 1024; // Netlify Forms limit is 8 MB per request
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    async function preparePhoto(file) {
+      const srcUrl = URL.createObjectURL(file);
+      try {
+        const img = await loadImage(srcUrl);
+        const maxSide = 1600;
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.82));
+        if (blob) return blob;
+      } catch (err) {
+        // Browser couldn't decode (e.g. some HEIC files) — fall back to the original file.
+      } finally {
+        URL.revokeObjectURL(srcUrl);
+      }
+      if (file.size > MAX_UPLOAD_BYTES) throw new Error('too-large');
+      return file;
+    }
+
+    async function handlePhotoSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please choose an image file');
+        input.value = '';
+        return;
+      }
+      showToast('Preparing photo…');
+      try {
+        const blob = await preparePhoto(file);
+        clearPhoto();
+        bookingPhotoBlob = blob;
+        appState.bookingDraft.photoDataUrl = URL.createObjectURL(blob);
+        appState.bookingDraft.photoFileName = file.name || 'photo.jpg';
+        renderScreen({ animate: false });
+        showToast('Photo added');
+      } catch (err) {
+        showToast('That photo is too large — try a smaller one');
+      }
+    }
+
+    function clearPhoto() {
+      if (appState.bookingDraft.photoDataUrl) URL.revokeObjectURL(appState.bookingDraft.photoDataUrl);
+      bookingPhotoBlob = null;
+      appState.bookingDraft.photoDataUrl = '';
+      appState.bookingDraft.photoFileName = '';
+    }
+
+    /* =========================================================
+       Netlify Forms submission
+       ========================================================= */
+    async function submitNetlifyForm(formName, fields, file) {
+      let body;
+      const init = { method: 'POST' };
+      if (file) {
+        body = new FormData();
+        body.append('form-name', formName);
+        Object.entries(fields).forEach(([k, v]) => body.append(k, v == null ? '' : String(v)));
+        const baseName = (appState.bookingDraft.photoFileName || 'photo').replace(/\.[^.]+$/, '');
+        const ext = file.type === 'image/jpeg' ? '.jpg' : (appState.bookingDraft.photoFileName.match(/\.[^.]+$/) || ['.jpg'])[0];
+        body.append('photo', file, baseName + ext);
+        // No Content-Type header: the browser sets the multipart boundary.
+      } else {
+        body = new URLSearchParams({ 'form-name': formName, ...fields }).toString();
+        init.headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+      }
+      init.body = body;
+      const res = await fetch('/', init);
+      if (!res.ok) throw new Error(`Form submission failed (${res.status})`);
+    }
+
+    function makeRef() {
+      const stamp = Date.now().toString(36).slice(-4).toUpperCase();
+      const rand = Math.random().toString(36).slice(2, 4).toUpperCase();
+      return `HMS-${stamp}${rand}`;
+    }
+
+    async function handleBookingSubmit(form) {
+      const d = appState.bookingDraft;
+      const name = d.customerName.trim();
+      const contact = d.customerContact.trim();
+      if (!name) {
+        showToast('Please add your name');
+        document.getElementById('bk-customerName')?.focus();
+        return;
+      }
+      if (!contact || contact.replace(/\D/g, '').length < 7 && !contact.includes('@')) {
+        showToast('Please add a phone number or email');
+        document.getElementById('bk-customerContact')?.focus();
+        return;
+      }
+
+      const roof = isRoofService(d.service);
+      const gutter = isGutterService(d.service);
+      const ref = makeRef();
+      const urgent = roof && d.roofUrgency === 'Actively Leaking Now — Urgent';
+
+      const fields = {
+        customerName: name,
+        customerContact: contact,
+        service: d.service,
+        homeHeightAccess: d.homeHeightAccess,
+        preferredDay: d.preferredDay,
+        timeWindow: d.timeWindow,
+        areaNotes: d.areaNotes.trim(),
+        roofIssueType: roof ? d.roofIssueType : '',
+        roofWhenStarted: roof ? d.roofWhenStarted : '',
+        roofMaterialAge: roof ? d.roofMaterialAge : '',
+        roofUrgency: roof ? d.roofUrgency : '',
+        gutterTrouble: gutter ? d.gutterTrouble : '',
+        gutterDownspoutFlow: gutter ? d.gutterDownspoutFlow : '',
+        gutterTreeCoverage: gutter ? d.gutterTreeCoverage : '',
+        gutterGuards: gutter ? d.gutterGuards : '',
+        description: d.description.trim(),
+        requestRef: ref,
+        subject: `${urgent ? 'URGENT — ' : ''}New ${d.service} request from ${name} (${ref})`,
+        'bot-field': form.querySelector('#booking-bot-field')?.value || ''
+      };
+
+      appState.bookingSubmitting = true;
+      renderScreen({ animate: false });
+
+      try {
+        await submitNetlifyForm('booking-request', fields, bookingPhotoBlob);
+        const confirmation = {
+          ref,
+          firstName: name.split(/\s+/)[0],
+          customerContact: contact,
+          service: d.service,
+          preferredDay: d.preferredDay,
+          timeWindow: d.timeWindow,
+          homeHeightAccess: d.homeHeightAccess,
+          areaNotes: d.areaNotes.trim(),
+          hasPhoto: Boolean(bookingPhotoBlob),
+          urgent,
+          submittedAt: new Date().toISOString()
+        };
+        appState.submittedBookings.push(confirmation);
+        appState.lastConfirmation = confirmation;
+        clearPhoto();
+        showToast('Request sent!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not send — please try again');
+      } finally {
+        appState.bookingSubmitting = false;
+        renderScreen({ animate: false });
+        window.scrollTo({ top: 0 });
+      }
+    }
+
+    async function handleContactSubmit(form) {
+      const cd = appState.contactDraft;
+      if (!cd.name.trim() || !cd.contact.trim() || !cd.message.trim()) {
+        showToast('Please fill in all three fields');
+        return;
+      }
+      appState.contactSubmitting = true;
+      renderScreen({ animate: false });
+      try {
+        await submitNetlifyForm('contact-message', {
+          name: cd.name.trim(),
+          contact: cd.contact.trim(),
+          message: cd.message.trim(),
+          subject: `New message from ${cd.name.trim()}`,
+          'bot-field': form.querySelector('#contact-bot-field')?.value || ''
+        });
+        appState.directMessageSent = true;
+        appState.contactMessageOpen = false;
+        appState.contactDraft = { name: '', contact: '', message: '' };
+        showToast('Message sent!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not send — please try again');
+      } finally {
+        appState.contactSubmitting = false;
+        renderScreen({ animate: false });
+      }
+    }
+
+    /* =========================================================
+       Event wiring (delegated)
+       ========================================================= */
+    document.addEventListener('click', (e) => {
+      const navEl = e.target.closest('[data-nav]');
+      if (navEl) {
+        navigate(navEl.dataset.nav);
+        return;
+      }
+
+      const bookSvc = e.target.closest('[data-book-service]');
+      if (bookSvc) {
+        appState.bookingDraft.service = bookSvc.dataset.bookService;
+        appState.lastConfirmation = null;
+        navigate('book');
+        return;
+      }
+
+      const pickSvc = e.target.closest('[data-pick-service]');
+      if (pickSvc) {
+        appState.bookingDraft.service = pickSvc.dataset.pickService;
+        renderScreen({ animate: false });
+        return;
+      }
+
+      const svcFilter = e.target.closest('[data-service-filter]');
+      if (svcFilter) {
+        appState.serviceCategoryFilter = svcFilter.dataset.serviceFilter;
+        renderScreen({ animate: false });
+        return;
+      }
+
+      const pfFilter = e.target.closest('[data-portfolio-filter]');
+      if (pfFilter) {
+        appState.portfolioFilter = pfFilter.dataset.portfolioFilter;
+        renderScreen({ animate: false });
+        return;
+      }
+
+      const gotoCat = e.target.closest('[data-goto-category]');
+      if (gotoCat) {
+        appState.serviceCategoryFilter = gotoCat.dataset.gotoCategory;
+        navigate('services');
+        return;
+      }
+
+      const gotoPf = e.target.closest('[data-goto-portfolio]');
+      if (gotoPf) {
+        appState.portfolioFilter = gotoPf.dataset.gotoPortfolio;
+        navigate('work');
+        return;
+      }
+
+      const action = e.target.closest('[data-action]')?.dataset.action;
+      if (action === 'remove-photo') {
+        clearPhoto();
+        renderScreen({ animate: false });
+      } else if (action === 'new-request') {
+        const { customerName, customerContact, areaNotes } = appState.bookingDraft;
+        appState.bookingDraft = { ...DEFAULT_BOOKING_DRAFT, customerName, customerContact, areaNotes };
+        appState.lastConfirmation = null;
+        renderScreen();
+      } else if (action === 'open-message') {
+        appState.contactMessageOpen = true;
+        appState.directMessageSent = false;
+        if (appState.activeScreen !== 'contact') navigate('contact');
+        else renderScreen({ animate: false });
+        setTimeout(() => document.getElementById('ct-name')?.focus(), 220);
+      } else if (action === 'close-message') {
+        appState.contactMessageOpen = false;
+        renderScreen({ animate: false });
+      } else if (action === 'another-message') {
+        appState.directMessageSent = false;
+        appState.contactMessageOpen = true;
+        renderScreen({ animate: false });
+      }
+    });
+
+    const screenContainer = document.getElementById('screen-container');
+
+    function onFieldInput(e) {
+      const el = e.target;
+      if (el.dataset.bookingField) {
+        appState.bookingDraft[el.dataset.bookingField] = el.value;
+        // The urgency answer toggles a callout, so re-render on change.
+        if (e.type === 'change' && el.dataset.bookingField === 'roofUrgency') {
+          renderScreen({ animate: false });
+        }
+      } else if (el.dataset.contactField) {
+        appState.contactDraft[el.dataset.contactField] = el.value;
+      }
+    }
+    screenContainer.addEventListener('input', onFieldInput);
+    screenContainer.addEventListener('change', (e) => {
+      if (e.target.id === 'booking-photo') {
+        handlePhotoSelected(e.target);
+        return;
+      }
+      onFieldInput(e);
+    });
+
+    screenContainer.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (e.target.id === 'booking-form') handleBookingSubmit(e.target);
+      if (e.target.id === 'contact-message-form') handleContactSubmit(e.target);
+    });
+
+    // Quick Replies drawer
+    document.getElementById('open-replies-drawer-btn').addEventListener('click', () => setRepliesDrawerOpen(true));
+    document.getElementById('close-replies-drawer-btn').addEventListener('click', () => setRepliesDrawerOpen(false));
+    document.getElementById('replies-drawer-backdrop').addEventListener('click', () => setRepliesDrawerOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && appState.repliesDrawerOpen) setRepliesDrawerOpen(false);
+    });
+
+    const drawerBody = document.getElementById('replies-drawer-body');
+    const onReplyVarInput = (e) => {
+      const key = e.target.dataset.replyVar;
+      if (!key) return;
+      appState.replyVars[key] = e.target.value;
+      renderReplyTemplatesList();
+    };
+    drawerBody.addEventListener('input', onReplyVarInput);
+    drawerBody.addEventListener('change', onReplyVarInput);
+    drawerBody.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-reply-tab]');
+      if (tab) {
+        appState.activeReplyTab = tab.dataset.replyTab;
+        renderReplyTabs();
+        renderReplyTemplatesList();
+        return;
+      }
+      const copyBtn = e.target.closest('[data-copy-reply]');
+      if (copyBtn) {
+        const t = getReplyTemplates().find((x) => x.id === copyBtn.dataset.copyReply);
+        if (t) copyTextSafely(t.body);
+        return;
+      }
+      if (e.target.closest('#reset-reply-vars-btn')) {
+        appState.replyVars = { ...DEFAULT_REPLY_VARS };
+        renderQuickRepliesDrawer();
+        showToast('Fields reset');
+      }
+    });
+
+    // Routing + boot
+    window.addEventListener('hashchange', () => showScreen(location.hash.slice(1)));
+    appState.activeScreen = SCREENS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+    renderScreen({ animate: false });
+    setInterval(renderHeaderStatusBadge, 60 * 1000);
+  </script>
+</body>
+</html>
